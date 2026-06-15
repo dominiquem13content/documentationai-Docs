@@ -1,0 +1,116 @@
+---
+title: Quickstart Guide
+description: Get your documentation space set up and publish your first project docs in minutes.
+---
+
+## Getting Started
+
+Welcome to DomDoesAI. You can create your first documentation project and share it with your team in under five minutes.
+
+<Callout kind="info">
+Before you begin, sign in to your DomDoesAI account at `https://dashboard.example.com` and ensure you have a project workspace ready.
+</Callout>
+
+## Create Your First Project
+
+Follow these steps to initialize a new documentation space.
+
+<Steps>
+<Step title="Initialize the project" icon="terminal">
+Run the CLI command to create a new project:
+
+````bash
+npx domdoesai init my-docs
+cd my-docs
+````
+</Step>
+<Step title="Configure project settings" icon="settings">
+Edit the `domdoesai.config.yml` file with your details:
+
+````yaml
+project:
+  name: "My First Docs"
+  domain: "docs.example.com"
+  brandColor: "#04449c"
+````
+</Step>
+<Step title="Add your first page" icon="file-plus">
+Create a new Markdown file in the `pages` directory:
+
+````bash
+touch pages/introduction.mdx
+````
+</Step>
+</Steps>
+
+## Organize Content Pages
+
+You structure pages using folders and frontmatter. Each page requires a title and description in its YAML header.
+
+<Tabs>
+<Tab title="Folder Structure" icon="folder">
+Organize pages like this:
+
+````
+pages/
+  introduction.mdx
+  quickstart.mdx
+  guides/
+    authentication.mdx
+    configuration.mdx
+````
+</Tab>
+<Tab title="Page Frontmatter" icon="file-text">
+Every page starts with this structure:
+
+````mdx
+---
+title: Introduction
+description: Learn the basics of DomDoesAI.
+---
+````
+</Tab>
+</Tabs>
+
+## Publish and Share
+
+Once your content is ready, publish your documentation instantly.
+
+<CodeGroup tabs="CLI,Web Dashboard">
+```bash
+domdoesai deploy --production
+```
+```bash
+# Via dashboard
+# Navigate to Deploy > Production
+# Click "Publish Changes"
+```
+</CodeGroup>
+
+Your site becomes available at your custom domain within seconds.
+
+## Invite Team Members
+
+Collaborate by adding teammates to your workspace.
+
+<Columns cols={2}>
+<Card title="Send Invites" icon="users" href="#invite">
+Enter email addresses in the Team settings panel.
+</Card>
+<Card title="Set Permissions" icon="shield" href="#permissions">
+Choose between Editor, Viewer, or Admin roles.
+</Card>
+</Columns>
+
+## Next Steps
+
+Continue exploring these resources to customize your setup further.
+
+<Columns cols={2}>
+<Card title="Introduction" icon="book-open" href="/introduction" horizontal>
+Learn about all available features.
+</Card>
+<Card title="Authentication" icon="lock" href="/authentication" horizontal>
+Secure your documentation with access controls.
+</Card>
+</Columns>

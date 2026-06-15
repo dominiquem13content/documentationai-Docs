@@ -1,0 +1,66 @@
+---
+title: Changelog
+description: Track recent updates, new features, and improvements to the DomDoesAI platform.
+---
+
+## Overview
+
+Stay up to date with every release of DomDoesAI. Each update includes new capabilities, performance gains, and fixes that improve your experience. Review the notes below before upgrading to understand breaking changes and migration steps.
+
+<Callout kind="info">
+  Subscribe to release notifications in your account settings to receive updates as soon as they ship.
+</Callout>
+
+## Latest Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+## New Features
+- Added real-time collaboration so multiple users can edit prompts together.
+- Introduced custom model fine-tuning with support for your own datasets.
+
+## Improvements
+- Reduced inference latency by 40 percent through optimized batching.
+- Enhanced dashboard analytics with export options for CSV and JSON.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+## New Features
+- Launched API v2 endpoints with improved rate limiting and pagination.
+
+## Bug Fixes
+- Resolved an issue where long-running jobs would timeout after 30 minutes.
+- Fixed authentication redirects when using `{API_KEY}` in custom headers.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+## Initial Release
+- Core platform launch with prompt management, model routing, and usage tracking.
+- Full REST API and SDK support for JavaScript, Python, and cURL.
+
+## Migration Notes
+Review the new authentication flow. Replace legacy tokens with the updated `{ACCESS_TOKEN}` format shown below.
+
+```javascript
+const response = await fetch('https://api.example.com/v1/chat', {
+  headers: { Authorization: 'Bearer YOUR_ACCESS_TOKEN' }
+});
+```
+
+</Update>
+
+## Roadmap Highlights
+
+<Columns cols={2}>
+  <Card title="Q4 2024" icon="calendar" href="#q4-2024">
+    Advanced evaluation tools and team workspaces.
+  </Card>
+  <Card title="Q1 2025" icon="trending-up" href="#q1-2025">
+    Expanded model catalog and enterprise SSO.
+  </Card>
+</Columns>
+
+## Next Steps
+
+Review the quickstart guide to begin using the newest features immediately. Check the authentication page for details on the updated token format.

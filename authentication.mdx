@@ -1,0 +1,94 @@
+---
+title: Authentication & Access
+description: Manage user accounts, API access, and permission levels for your documentation projects.
+---
+
+## Overview
+
+You control access to your DomDoesAI documentation through accounts, API credentials, and role-based permissions. This setup keeps your private projects secure while allowing seamless collaboration with team members.
+
+<Callout kind="info">
+  All new accounts start with the Viewer role. Upgrade permissions in the team settings dashboard.
+</Callout>
+
+## Account Creation and SSO
+
+Create your account in under a minute using email or single sign-on.
+
+<Steps>
+  <Step title="Sign up" icon="user-plus">
+    Visit the registration page and enter your work email. Confirm the verification link sent to your inbox.
+  </Step>
+  <Step title="Enable SSO" icon="key">
+    Navigate to Team Settings and connect your identity provider.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Google" icon="chrome">
+    Click "Continue with Google" during signup. Your organization domain automatically maps to the correct team workspace.
+  </Tab>
+  <Tab title="GitHub" icon="github">
+    Authorize DomDoesAI through your GitHub account. Repository access syncs automatically for private documentation projects.
+  </Tab>
+  <Tab title="SAML" icon="shield">
+    Enterprise teams can configure SAML 2.0 in the admin panel using your IdP metadata URL.
+  </Tab>
+</Tabs>
+
+## API Keys and Personal Access Tokens
+
+Generate API keys to authenticate requests to the DomDoesAI platform.
+
+<CodeGroup tabs="cURL,JavaScript,Python">
+```bash
+curl -X GET https://api.example.com/v1/docs \
+  -H "Authorization: Bearer dom_live_9k3m2p7qR4sT"
+```
+```javascript
+const response = await fetch('https://api.example.com/v1/docs', {
+  headers: { Authorization: 'Bearer dom_live_9k3m2p7qR4sT' }
+});
+```
+```python
+import requests
+headers = {'Authorization': 'Bearer dom_live_9k3m2p7qR4sT'}
+response = requests.get('https://api.example.com/v1/docs', headers=headers)
+```
+</CodeGroup>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Use the format `Bearer dom_live_...` for personal access tokens or project API keys.
+</ParamField>
+
+## Role-Based Permissions and Team Access
+
+Assign roles to control who can view, edit, or publish documentation.
+
+<Columns cols={3}>
+  <Card title="Viewer" icon="eye">
+    Read-only access to published documentation.
+  </Card>
+  <Card title="Editor" icon="edit">
+    Create and update content within assigned projects.
+  </Card>
+  <Card title="Admin" icon="settings">
+    Manage team members, billing, and full project settings.
+  </Card>
+</Columns>
+
+## Security Best Practices
+
+Follow these guidelines to protect your private documentation.
+
+<Expandable title="Rotate credentials regularly" default-open="false">
+  Regenerate API keys every 90 days through the dashboard. Old tokens automatically revoke after the grace period.
+</Expandable>
+
+<Expandable title="Restrict IP access" default-open="false">
+  Enable IP allowlisting in project settings to limit API calls to approved office or VPN ranges.
+</Expandable>
+
+<Callout kind="alert">
+  Never commit API keys to public repositories. Use environment variables or a secrets manager instead.
+</Callout>

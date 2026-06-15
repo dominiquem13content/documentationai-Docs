@@ -1,0 +1,103 @@
+---
+title: Core Concepts
+description: Understand the fundamental building blocks of documentation spaces and content organization.
+---
+
+## Overview
+
+DomDoesAI organizes documentation into a clear hierarchy that helps you manage content at scale. Understanding projects, spaces, and pages lets you build intuitive documentation that grows with your product.
+
+<Callout kind="info">
+  Start by mapping your product features to spaces before creating individual pages.
+</Callout>
+
+## Projects, Spaces, and Pages
+
+A project acts as the top-level container for all your documentation. Inside each project you create spaces that group related content. Pages live inside spaces and hold the actual documentation.
+
+<Columns cols={3}>
+  <Card title="Projects" icon="folder" href="#projects">
+    Top-level containers that hold multiple spaces and control access.
+  </Card>
+  <Card title="Spaces" icon="book-open" href="#spaces">
+    Themed collections such as API Reference or User Guides.
+  </Card>
+  <Card title="Pages" icon="file-text" href="#pages">
+    Individual documents with MDX content and components.
+  </Card>
+</Columns>
+
+## Versioning and Content Lifecycle
+
+Every page moves through a lifecycle: draft, published, and archived. You can maintain multiple versions of a space so readers always see the documentation that matches their product version.
+
+```yaml
+versions:
+  - v2.1
+  - v2.0
+  - v1.9
+default: v2.1
+```
+
+## Navigation and Sidebar Configuration
+
+You control the left sidebar through a configuration file. Define the order of spaces and pages so readers discover content logically.
+
+````jsx
+<CodeGroup tabs="YAML,JSON">
+```yaml
+navigation:
+  - group: Getting Started
+    pages:
+      - quickstart
+      - installation
+  - group: Core Concepts
+    pages:
+      - projects-spaces-pages
+      - versioning
+```
+```json
+{
+  "navigation": [
+    {
+      "group": "Getting Started",
+      "pages": ["quickstart", "installation"]
+    }
+  ]
+}
+```
+</CodeGroup>
+````
+
+## Search and Discoverability
+
+DomDoesAI automatically indexes every page so users find answers instantly. You can boost important pages and add custom synonyms to improve result quality.
+
+<Tabs>
+  <Tab title="Boosting" icon="trending-up">
+    Mark key pages with higher search weight in your space settings.
+  </Tab>
+  <Tab title="Synonyms" icon="link">
+    Add terms like `{API key}` and `token` so both surface the same page.
+  </Tab>
+</Tabs>
+
+## Next Steps
+
+Ready to apply these concepts? Follow the steps below to structure your first documentation project.
+
+<Steps>
+  <Step title="Create a project" icon="folder-plus">
+    Start a new project from the dashboard and give it a clear name.
+  </Step>
+  <Step title="Add your first space" icon="book">
+    Create a space called "Getting Started" and set it as the default landing area.
+  </Step>
+  <Step title="Write pages" icon="edit">
+    Add MDX pages inside the space using the editor.
+  </Step>
+</Steps>
+
+<Expandable title="Advanced organization tips" default-open="false">
+  Use tags on pages to create cross-space collections. Combine tags with search filters to surface related content automatically.
+</Expandable>
